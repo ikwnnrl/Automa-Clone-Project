@@ -7,7 +7,8 @@
 **Last updated:** 2026-05-24
 **Status keseluruhan:** Phase 0 selesai, siap mulai Phase 1
 **Repo:** https://github.com/ikwnnrl/Automa-Clone-Project
-**Latest commit:** `f232c72` — feat: phase 0 foundation
+**Latest commit:** `6b0b8d0` — docs: add NEXT_STEPS.md
+**Active task:** belum dimulai (next: task **1.1** — SQLite migration runner)
 
 ---
 
@@ -380,6 +381,7 @@ git push
 | Bagaimana arsitekturnya | `.kiro/specs/automation/design.md` |
 | Daftar task implementasi | `.kiro/specs/automation/tasks.md` |
 | Status & next steps (file ini) | `NEXT_STEPS.md` |
+| **Project tracking protocol (auto-rules untuk AI)** | `.kiro/steering/project-tracking-protocol.md` |
 | Quick start untuk developer baru | `README.md` |
 | CI configuration | `.github/workflows/ci.yml` |
 | Workspace setup | `pnpm-workspace.yaml`, `package.json` |
@@ -400,21 +402,115 @@ Kalau Anda kerjakan team:
 
 ---
 
-## Notes from Last Session (24 Mei 2026)
+## Session Log
 
-Hal yang dibahas terakhir kali sebelum file ini dibuat:
+> **Format protocol:** lihat `.kiro/steering/project-tracking-protocol.md`.
+> Entry baru ditempatkan di **paling atas** (descending — terbaru dulu).
 
-- Phase 0 selesai dan ter-push ke GitHub (`f232c72`)
-- Belum ada CI run pertama yang diverifikasi (cek GitHub Actions tab)
-- File ini dibuat sebagai snapshot backup karena project belum selesai
-- User minta supaya kalau resume nanti, ada referensi tunggal
+### 2026-05-24 — Setup Project Tracking Protocol
 
-**TODO immediate (3 hal kecil sebelum mulai Phase 1):**
+**Worked on:** governance — buat steering rule + Session Log formal
 
-1. Verifikasi CI run pertama di
-   https://github.com/ikwnnrl/Automa-Clone-Project/actions —
-   kalau gagal, fix script atau dependency
-2. (Opsional) Aktifkan branch protection di GitHub Settings →
-   Branches → Add rule untuk `main`: require CI pass + 1 review
-3. (Opsional) Buat label di Issues: `phase-1`, `phase-2`, ..., `bug`,
-   `enhancement`, `blocked` untuk tracking
+**Done:**
+- Buat `.kiro/steering/project-tracking-protocol.md` sebagai workspace
+  steering rule (auto-included tiap session AI agent)
+- Definisi protocol: status marker (`[ ]/[~]/[x]/[!]`), Session Log
+  format wajib, commit cadence, AI behavior rules
+- Restrukturisasi `NEXT_STEPS.md`: ganti section "Notes from Last Session"
+  ad-hoc dengan section "Session Log" formal yang scalable
+- Update header `Active task` field
+
+**Decisions:**
+- Session Log letaknya di `NEXT_STEPS.md` (bukan file terpisah) supaya
+  satu file = satu sumber kebenaran untuk continuity
+- Format entry wajib (bukan opsional) supaya AI agent sessions
+  konsisten across time
+- Commit policy: WIP commit di end of session walaupun task belum selesai
+
+**Next action (untuk session berikutnya):**
+- Verifikasi CI run di https://github.com/ikwnnrl/Automa-Clone-Project/actions
+- Mulai task **1.1** dari `tasks.md` (SQLite migration runner)
+  — tandai `[~]` saat mulai
+
+**Commits made:**
+- `<pending>` — docs: add project tracking protocol + restructure session log
+
+---
+
+### 2026-05-24 — Phase 0 Backup & Documentation
+
+**Worked on:** documentation — buat NEXT_STEPS.md untuk continuity
+
+**Done:**
+- Push Phase 0 commit `f232c72` ke GitHub repo baru
+  (https://github.com/ikwnnrl/Automa-Clone-Project)
+- Setup remote `origin`, branch `main` tracking ke `origin/main`
+- Tambah `.gitattributes` untuk normalisasi line ending (LF) lintas platform
+- Tambah `.github/workflows/ci.yml` — Windows runner, install + build
+  packages + typecheck + lint + test
+- Buat `NEXT_STEPS.md` (420 baris) sebagai snapshot lengkap project state
+  untuk backup dan resume — commit `6b0b8d0`
+
+**Decisions:**
+- Branch strategy: push langsung ke `main` di awal repo (kosong, no PR
+  needed). Future commits ikut PR-driven workflow
+- File backup tunggal: `NEXT_STEPS.md` di root repo (bukan multiple files)
+- CI di Windows runner saja (sesuai target platform MVP, bukan matrix)
+
+**Commits made:**
+- `f232c72` — feat: phase 0 foundation - electron + react + typescript scaffold
+- `6b0b8d0` — docs: add NEXT_STEPS.md - project status & resume guide
+
+---
+
+### 2026-05-24 — Phase 0 Implementation (Initial)
+
+**Worked on:** task 0.1 - 0.8 (Foundation & Scaffold)
+
+**Done:**
+- pnpm monorepo structure: 6 workspace
+  (`apps/{main,renderer,preload}`, `packages/{shared-types,block-schemas}`,
+  `helpers/uia-helper` placeholder)
+- Electron 32 + Vite + React 18 + TypeScript dengan project references
+- Type-safe IPC bridge (channel: `system.ping`, `system.log`) +
+  Zod request validation
+- Tailwind CSS dengan light/dark theme tokens (handle color palette
+  matched ke design.md Req 1.11)
+- Zustand session store + React Query QueryClientProvider
+- Winston logger dengan daily rotation 30 hari / 100MB
+- Vitest test runner — 8 test pass: 4 shared-types, 1 block-schemas,
+  2 renderer (App component), 1 main (router map)
+- ESLint flat config v9 + Prettier + Husky pre-commit
+- Build verified: `pnpm dev` launch electron app, click Ping → return
+  pong + version + electronVersion + platform + timestamp
+
+**Discoveries:**
+- PowerShell execution policy memblok npm/pnpm langsung — workaround
+  pakai `cmd /c "npm ..."`. Permanen via `Set-ExecutionPolicy` butuh admin
+- pnpm 11 deprecate `pnpm.onlyBuiltDependencies` di package.json — pindah
+  ke `pnpm-workspace.yaml`. Tanpa ini electron build script di-skip
+  (security default v10+)
+- TypeScript paths di monorepo problematik karena `rootDir` constraint.
+  Solusi: setiap package build sendiri ke `dist/`, pakai project references
+- electron-vite output convention: `out/{main,preload,renderer}` (bukan
+  `dist/`). `package.json.main` harus tunjuk `./out/main/index.js`
+- vitest crash kalau workspace tidak punya test file — fix dengan
+  `passWithNoTests: true` per workspace
+
+**Commits made:**
+- `f232c72` — feat: phase 0 foundation
+
+---
+
+## TODO Immediate (Sebelum Mulai Phase 1)
+
+Tracker ringkas untuk hal kecil yang harus dilakukan sebelum task 1.1.
+
+- [ ] Verifikasi CI run pertama di
+  https://github.com/ikwnnrl/Automa-Clone-Project/actions — kalau gagal,
+  fix script atau dependency
+- [ ] (Opsional) Aktifkan branch protection di GitHub Settings →
+  Branches → Add rule untuk `main`: require CI pass + 1 review
+- [ ] (Opsional) Buat labels di Issues: `phase-1`, `phase-2`, ...,
+  `bug`, `enhancement`, `blocked` untuk tracking
+
