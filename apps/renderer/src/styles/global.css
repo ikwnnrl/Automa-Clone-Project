@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens — updated by ThemeProvider via [data-theme] attribute.
+ * Colors expressed as HSL channels so Tailwind can compose with opacity.
+ */
+
+@layer base {
+  :root,
+  [data-theme='light'] {
+    --bg: 220 15% 98%;
+    --bg-elevated: 0 0% 100%;
+    --bg-subtle: 220 13% 95%;
+    --fg: 222 47% 11%;
+    --fg-muted: 215 16% 47%;
+    --border: 214 32% 91%;
+    --primary: 221 83% 53%;
+    --primary-fg: 0 0% 100%;
+    --accent: 262 83% 58%;
+    --warn: 38 92% 50%;
+    --danger: 0 84% 60%;
+    --success: 142 71% 45%;
+  }
+
+  [data-theme='dark'] {
+    --bg: 224 71% 4%;
+    --bg-elevated: 222 47% 11%;
+    --bg-subtle: 215 28% 17%;
+    --fg: 210 20% 98%;
+    --fg-muted: 217 11% 65%;
+    --border: 215 28% 17%;
+    --primary: 217 91% 60%;
+    --primary-fg: 222 47% 11%;
+    --accent: 263 70% 65%;
+    --warn: 48 96% 53%;
+    --danger: 0 91% 71%;
+    --success: 142 71% 45%;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-[hsl(var(--bg))] text-[hsl(var(--fg))] antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* Default to dark theme until ThemeProvider applies user preference. */
+  html {
+    color-scheme: dark;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+}

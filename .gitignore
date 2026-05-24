@@ -1,0 +1,63 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build artifacts
+dist
+out
+build
+*.tsbuildinfo
+
+# Vite
+.vite
+.vite-cache
+
+# Electron
+*.exe
+release/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage
+.nyc_output
+
+# Cache
+.eslintcache
+.prettiercache
+
+# UIA helper build output
+helpers/uia-helper/bin
+helpers/uia-helper/obj
+
+# Playwright
+test-results
+playwright-report
+playwright/.cache
+
+# Temporary
+*.tmp
+*.temp
+.tmp/

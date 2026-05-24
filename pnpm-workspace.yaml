@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Allow these packages to run install scripts (download native binaries).
+# Without this, pnpm v10+ blocks scripts as security default.
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+  - better-sqlite3

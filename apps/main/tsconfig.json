@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./out",
+    "rootDir": "./src",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node", "electron"],
+    "lib": ["ES2022"]
+  },
+  "references": [
+    { "path": "../../packages/shared-types" },
+    { "path": "../../packages/block-schemas" }
+  ],
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "out", "dist", "**/*.test.ts", "**/*.spec.ts"]
+}

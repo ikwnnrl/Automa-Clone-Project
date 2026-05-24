@@ -1,0 +1,12 @@
+node_modules
+dist
+out
+build
+release
+coverage
+.kiro/specs
+**/*.min.js
+**/*.min.css
+**/CHANGELOG.md
+helpers/uia-helper/bin
+helpers/uia-helper/obj
